@@ -1,0 +1,40 @@
+# Header keamanan untuk hosting yang membaca berkas _headers (Cloudflare Pages dan Netlify).
+# GitHub Pages TIDAK membaca berkas ini dan tidak bisa mengatur header sendiri. Di sana perlindungan yang sama dipasang lewat
+# <meta> di index.html (lihat scripts/csp.ts), kecuali frame-ancestors / X-Frame-Options yang hanya bisa lewat header.
+# Baris Content-Security-Policy di bawah dibuat dari scripts/csp.ts dan dijaga tests/keamanan.test.ts. Kalau berubah, tes akan
+# menampilkan baris yang benar untuk ditempel di sini.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-M7o1IflLNa4U3znMt5evoczsduDr281WAsl6aBNErZE=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+
+# ---- Cache (Cloudflare Pages dan Netlify; GitHub Pages mengabaikan berkas ini dan memakai aturan cache bawaannya sendiri) ----
+# Aturan: setiap jalur hanya punya SATU baris Cache-Control di berkas ini. Kalau dua aturan mengena ke jalur yang sama,
+# Cloudflare menggabungkan nilainya dengan koma ("a, b") dan hasilnya membingungkan. Penjelasan lengkap: INFRASTRUKTUR.md bagian 3.
+# Halaman utama: selalu tanya server dulu (jawaban 304 kecil bila tidak berubah). Ini yang membuat versi baru langsung terlihat,
+# karena index.html menunjuk ke berkas aset bernama baru setiap build.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+# Aset hasil build (nama memuat sidik jari isi, mis. index-N1LLCCaM.js): isi tidak pernah berubah di bawah nama yang sama, simpan setahun.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+# Halaman statis untuk Google (satu halaman per ebook, glosarium): berubah hanya saat build, 10 menit sudah cukup untuk meredam lonjakan.
+/ebook/*
+  Cache-Control: public, max-age=600
+/glosarium/*
+  Cache-Control: public, max-age=600
+# Pengaturan yang kamu ubah sendiri: harus langsung berlaku di pengunjung berikutnya.
+/toko-config.json
+  Cache-Control: no-cache
+/robots.txt
+  Cache-Control: public, max-age=3600
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+# Gambar dan ikon tanpa sidik jari: jarang berubah.
+/og-image.jpg
+  Cache-Control: public, max-age=86400
+/favicon.svg
+  Cache-Control: public, max-age=86400

@@ -1,0 +1,1 @@
+import{r as e,a_ as s,j as r}from"./index-Dl5cwQN3.js";import{u as n,H as o}from"./data-BIcf6OhD.js";function k(){const a=n(),t=e.useMemo(()=>s(a),[a]);return r.jsx(o,{dok:t,lain:{ke:"/syarat-ketentuan",teks:"Baca Syarat & Ketentuan"}})}export{k as KebijakanPrivasi};

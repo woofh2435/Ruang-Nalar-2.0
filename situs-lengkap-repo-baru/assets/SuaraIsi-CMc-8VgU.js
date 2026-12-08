@@ -1,0 +1,1 @@
+import{j as a,g as s,P as e,a7 as n}from"./index-Dl5cwQN3.js";function l(){return a.jsxs(a.Fragment,{children:[a.jsx(s,{kecil:"teman membaca",judul:"Pengaturan suara"}),a.jsx(e,{warna:"kertas",className:"max-w-xl px-5 py-5",children:a.jsx(n,{judulTingkat:2})})]})}export{l as Suara};

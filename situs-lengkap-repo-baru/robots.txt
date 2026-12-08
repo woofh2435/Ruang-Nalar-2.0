@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Halaman privat (dasbor, akun, admin) beralamat "#/..." yang tidak pernah dikirim ke server, jadi tidak bisa diblokir lewat berkas ini.
+# Di dalam aplikasi halaman-halaman itu ditandai noindex, dan Google tidak membaca bagian sesudah "#".
+
+Sitemap: https://ruangnalar01.netlify.app/sitemap.xml
